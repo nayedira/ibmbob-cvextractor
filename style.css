@@ -1,0 +1,680 @@
+/* ============================================================
+   CV Information Extractor — Stylesheet
+   Theme: IBM Enterprise Blue
+   Palette:
+     --blue:   #0F62FE  (IBM Blue)
+     --bg:     #F4F4F4  (Light Grey BG)
+     --white:  #FFFFFF
+     --border: #E0E0E0
+     --text:   #161616
+     --muted:  #525252
+     --danger: #DA1E28
+     --warn:   #F1C21B
+     --success:#24A148
+   ============================================================ */
+
+/* ---- CSS Variables ---- */
+:root {
+  --blue:        #0F62FE;
+  --blue-hover:  #0353E9;
+  --blue-light:  #EDF3FF;
+  --bg:          #F4F4F4;
+  --white:       #FFFFFF;
+  --border:      #E0E0E0;
+  --text:        #161616;
+  --muted:       #525252;
+  --muted-light: #8D8D8D;
+  --success:     #24A148;
+  --warn:        #E9A825;
+  --danger:      #DA1E28;
+  --radius-sm:   6px;
+  --radius-md:   12px;
+  --radius-lg:   16px;
+  --shadow:      0 2px 8px rgba(0,0,0,.08), 0 1px 2px rgba(0,0,0,.04);
+  --shadow-lg:   0 4px 24px rgba(0,0,0,.10);
+  --transition:  .18s ease;
+}
+
+/* ---- Reset & Base ---- */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'IBM Plex Sans', 'Segoe UI', system-ui, sans-serif;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--text);
+  background: var(--bg);
+  min-height: 100vh;
+}
+
+/* ---- Layout Utility ---- */
+.container {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.hidden { display: none !important; }
+
+/* ============================================================
+   HEADER
+   ============================================================ */
+.app-header {
+  background: var(--white);
+  border-bottom: 2px solid var(--blue);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 8px rgba(15,98,254,.10);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 14px;
+  padding-bottom: 14px;
+}
+
+.header-brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.brand-icon {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+}
+
+.brand-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.2;
+}
+
+.brand-subtitle {
+  font-size: 11px;
+  color: var(--muted);
+  font-weight: 400;
+  letter-spacing: .3px;
+}
+
+.header-badge {
+  font-size: 11px;
+  font-weight: 600;
+  background: var(--blue-light);
+  color: var(--blue);
+  padding: 3px 10px;
+  border-radius: 100px;
+  border: 1px solid #c0d5ff;
+}
+
+/* ============================================================
+   MAIN LAYOUT — Two-Column Grid
+   ============================================================ */
+.main-layout {
+  display: grid;
+  grid-template-columns: 420px 1fr;
+  gap: 24px;
+  padding-top: 28px;
+  padding-bottom: 40px;
+  align-items: start;
+}
+
+@media (max-width: 900px) {
+  .main-layout { grid-template-columns: 1fr; }
+}
+
+/* ============================================================
+   PANEL (Card)
+   ============================================================ */
+.panel {
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+  overflow: hidden;
+}
+
+.panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 20px 14px;
+  border-bottom: 1px solid var(--border);
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.panel-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.sample-buttons {
+  display: flex;
+  gap: 8px;
+}
+
+/* ============================================================
+   FORM ELEMENTS
+   ============================================================ */
+.input-panel { padding-bottom: 20px; }
+
+.form-group { padding: 16px 20px 0; }
+
+.form-label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 6px;
+}
+
+.form-label-optional {
+  font-weight: 400;
+  color: var(--muted-light);
+  font-size: 12px;
+}
+
+.form-textarea,
+.form-input {
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-family: inherit;
+  font-size: 13px;
+  color: var(--text);
+  background: var(--bg);
+  transition: border-color var(--transition), box-shadow var(--transition);
+  outline: none;
+}
+
+.form-textarea {
+  resize: vertical;
+  padding: 10px 12px;
+  line-height: 1.55;
+}
+
+.form-input { padding: 9px 12px; }
+
+.form-textarea:focus,
+.form-input:focus {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px rgba(15,98,254,.15);
+  background: var(--white);
+}
+
+.form-hint {
+  font-size: 11.5px;
+  color: var(--muted-light);
+  margin-top: 5px;
+}
+
+/* ============================================================
+   BUTTONS
+   ============================================================ */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: inherit;
+  font-weight: 600;
+  border: none;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: background var(--transition), color var(--transition),
+              box-shadow var(--transition), transform var(--transition);
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+.btn:active { transform: scale(.97); }
+
+/* Primary */
+.btn-primary {
+  background: var(--blue);
+  color: var(--white);
+  padding: 11px 20px;
+  font-size: 14px;
+}
+
+.btn-primary:hover { background: var(--blue-hover); box-shadow: 0 4px 16px rgba(15,98,254,.30); }
+
+/* Ghost */
+.btn-ghost {
+  background: transparent;
+  color: var(--blue);
+  border: 1px solid var(--border);
+  padding: 7px 14px;
+  font-size: 13px;
+}
+
+.btn-ghost:hover { background: var(--blue-light); border-color: #c0d5ff; }
+
+/* Sizes */
+.btn-sm { padding: 6px 12px; font-size: 12px; }
+
+.btn-full {
+  width: calc(100% - 40px);
+  margin: 20px 20px 0;
+  justify-content: center;
+}
+
+/* ============================================================
+   EMPTY STATE
+   ============================================================ */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 64px 32px;
+  text-align: center;
+}
+
+.empty-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.empty-desc {
+  font-size: 13px;
+  color: var(--muted-light);
+  max-width: 280px;
+  line-height: 1.5;
+}
+
+/* ============================================================
+   TABS
+   ============================================================ */
+.tab-nav {
+  display: flex;
+  gap: 0;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg);
+}
+
+.tab-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+  background: transparent;
+  border: none;
+  border-bottom: 3px solid transparent;
+  padding: 13px 20px;
+  cursor: pointer;
+  transition: color var(--transition), border-color var(--transition), background var(--transition);
+}
+
+.tab-btn:hover { color: var(--blue); background: var(--white); }
+
+.tab-btn.active {
+  color: var(--blue);
+  border-bottom-color: var(--blue);
+  background: var(--white);
+}
+
+.tab-pane { padding: 20px; }
+.tab-pane.hidden { display: none; }
+
+/* ============================================================
+   CANDIDATE CARD COMPONENTS
+   ============================================================ */
+
+/* Identity */
+.candidate-identity {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 18px;
+  background: linear-gradient(135deg, var(--blue-light) 0%, #f0f4ff 100%);
+  border-radius: var(--radius-md);
+  margin-bottom: 16px;
+  border: 1px solid #c0d5ff;
+}
+
+.candidate-avatar {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--blue);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--white);
+  flex-shrink: 0;
+  letter-spacing: .5px;
+}
+
+.candidate-name {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.3;
+}
+
+.candidate-contacts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  margin-top: 5px;
+}
+
+.contact-item {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* Score Card */
+.score-card {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 16px;
+  margin-bottom: 16px;
+  background: var(--white);
+}
+
+.score-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.score-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.score-value {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--blue);
+}
+
+.progress-track {
+  height: 10px;
+  background: var(--border);
+  border-radius: 100px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  border-radius: 100px;
+  width: 0%;
+  transition: width .6s cubic-bezier(.4,0,.2,1), background .4s;
+}
+
+.score-desc {
+  font-size: 12px;
+  color: var(--muted-light);
+  margin-top: 8px;
+}
+
+/* Info Section */
+.info-section {
+  margin-bottom: 18px;
+}
+
+.section-title {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .8px;
+  color: var(--muted);
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.section-title::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+.section-body {
+  font-size: 13.5px;
+  color: var(--text);
+  line-height: 1.65;
+}
+
+.section-body.muted-text {
+  color: var(--muted-light);
+  font-style: italic;
+}
+
+/* Badge Group */
+.badge-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 11px;
+  border-radius: 100px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.badge-skill {
+  background: var(--blue-light);
+  color: var(--blue);
+  border: 1px solid #c0d5ff;
+}
+
+.badge-skill.matched {
+  background: #defbe6;
+  color: #0a7227;
+  border-color: #a7f0ba;
+}
+
+.badge-cert {
+  background: #f4e6ff;
+  color: #6929c4;
+  border: 1px solid #d4bbff;
+}
+
+.badge-na {
+  background: #f4f4f4;
+  color: var(--muted-light);
+  border: 1px solid var(--border);
+  font-style: italic;
+}
+
+/* ============================================================
+   TIMELINE
+   ============================================================ */
+.timeline {
+  list-style: none;
+  position: relative;
+  padding-left: 24px;
+}
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 7px;
+  top: 6px;
+  bottom: 6px;
+  width: 2px;
+  background: var(--border);
+  border-radius: 2px;
+}
+
+.timeline-item {
+  position: relative;
+  margin-bottom: 20px;
+}
+
+.timeline-item:last-child { margin-bottom: 0; }
+
+.timeline-dot {
+  position: absolute;
+  left: -24px;
+  top: 5px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--blue);
+  border: 2px solid var(--white);
+  box-shadow: 0 0 0 2px var(--blue);
+}
+
+.timeline-role {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.3;
+}
+
+.timeline-company {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--blue);
+  margin-top: 2px;
+}
+
+.timeline-period {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11.5px;
+  color: var(--muted-light);
+  margin-top: 3px;
+  margin-bottom: 5px;
+}
+
+.timeline-desc {
+  font-size: 12.5px;
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+/* ============================================================
+   JSON OUTPUT
+   ============================================================ */
+.json-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.json-toolbar-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.json-toolbar-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.json-output {
+  background: #1e1e2e;
+  border-radius: var(--radius-md);
+  padding: 18px;
+  overflow-x: auto;
+  max-height: 540px;
+  overflow-y: auto;
+  border: 1px solid #3a3a5c;
+}
+
+.json-output code {
+  font-family: 'IBM Plex Mono', 'Fira Code', 'Consolas', monospace;
+  font-size: 12.5px;
+  line-height: 1.65;
+  color: #cdd6f4;
+  white-space: pre;
+  display: block;
+}
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+.app-footer {
+  border-top: 1px solid var(--border);
+  background: var(--white);
+  padding: 16px 0;
+  text-align: center;
+}
+
+.app-footer p {
+  font-size: 12px;
+  color: var(--muted-light);
+}
+
+/* ============================================================
+   TOAST NOTIFICATION
+   ============================================================ */
+.toast {
+  position: fixed;
+  bottom: 28px;
+  right: 28px;
+  background: var(--text);
+  color: var(--white);
+  padding: 10px 18px;
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  font-weight: 600;
+  box-shadow: var(--shadow-lg);
+  z-index: 9999;
+  animation: toastIn .25s ease;
+}
+
+.toast.toast-success { background: var(--success); }
+.toast.toast-error   { background: var(--danger); }
+
+@keyframes toastIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 600px) {
+  .header-inner { flex-wrap: wrap; gap: 10px; }
+  .brand-title { font-size: 16px; }
+  .btn-full { width: calc(100% - 32px); margin: 16px 16px 0; }
+  .panel-header { padding: 14px 16px 12px; }
+  .form-group { padding: 12px 16px 0; }
+  .tab-pane { padding: 14px; }
+  .candidate-identity { gap: 12px; }
+  .candidate-avatar { width: 46px; height: 46px; font-size: 18px; }
+}
